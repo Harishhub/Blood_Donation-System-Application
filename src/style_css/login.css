@@ -1,0 +1,25 @@
+.input-field {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #cccccc;
+    -fx-padding: 6;
+    -fx-font-size: 14px;
+}
+
+.input-field:focused {
+    -fx-border-color: #d32f2f;
+    -fx-border-width: 2;
+}
+
+.login-btn {
+    -fx-background-color: #d32f2f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-pref-width: 250;
+    -fx-pref-height: 35;
+}
+
+.login-btn:hover {
+    -fx-background-color: #b71c1c;
+}

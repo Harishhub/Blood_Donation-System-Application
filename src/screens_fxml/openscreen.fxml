@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="rootPane"
+            style="-fx-background-color: white;"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui_Controller.OpeningController">
+
+    <!-- LEFT BANNER -->
+    <AnchorPane fx:id="leftBanner" prefWidth="330"
+                style="-fx-background-color: linear-gradient(#e74c3c, #c0392b);"
+                AnchorPane.topAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="0">
+
+        <!-- Center Left Text -->
+        <VBox fx:id="bannerContent"
+              alignment="CENTER"
+              spacing="10"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="15"
+              AnchorPane.rightAnchor="15">
+
+            <Label style="-fx-text-fill: white; -fx-font-size: 27; -fx-font-weight: bold;"
+                   text="A Few Minutes for You" />
+
+            <Label style="-fx-text-fill: white; -fx-font-size: 14;"
+                   text="A Lifetime for Someone Else" />
+
+        </VBox>
+    </AnchorPane>
+
+    <!-- RIGHT SIDE CONTENT -->
+    <AnchorPane fx:id="rightContent"
+                AnchorPane.topAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="330"
+                AnchorPane.rightAnchor="0">
+
+        <!-- Center Right Text -->
+        <VBox fx:id="mainContent"
+              alignment="CENTER"
+              spacing="20"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0">
+
+            <Label style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #b00000;"
+                   text="Welcome to BloodCare" />
+
+            <Label style="-fx-font-size: 14; -fx-text-fill: #666;"
+                   text="Join hands to save lives" />
+
+            <Button fx:id="getStartedBtn"
+                    onAction="#handleGetStarted"
+                    prefHeight="42" prefWidth="160"
+                    style="-fx-background-radius: 20; -fx-background-color: #c0392b;
+                           -fx-text-fill: white; -fx-font-weight: bold;"
+                    text="Get Started" />
+
+        </VBox>
+
+    </AnchorPane>
+
+</AnchorPane>

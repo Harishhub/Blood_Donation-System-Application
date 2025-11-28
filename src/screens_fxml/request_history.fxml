@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui_Controller.RequestHistoryController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <HBox spacing="20" style="-fx-background-color:#D50000; -fx-padding:15;">
+            <Label text="Previous Requests" 
+                   style="-fx-font-size:22px; -fx-text-fill:white;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" onAction="#goBack"
+                    style="-fx-background-color:white; -fx-text-fill:#D50000;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="historyTable" prefWidth="850" prefHeight="520">
+
+            <columns>
+                <TableColumn fx:id="colPatient" text="Patient Name" prefWidth="150"/>
+                <TableColumn fx:id="colBlood" text="Blood Group" prefWidth="120"/>
+                <TableColumn fx:id="colHospital" text="Hospital" prefWidth="150"/>
+                <TableColumn fx:id="colLocation" text="Location" prefWidth="150"/>
+                <TableColumn fx:id="colDate" text="Requested On" prefWidth="120"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+            </columns>
+
+        </TableView>
+    </center>
+
+</BorderPane>

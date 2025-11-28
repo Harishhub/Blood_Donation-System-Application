@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui_Controller.CertificateController" 
+      spacing="20" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #e0f7fa, #b2ebf2); -fx-padding: 30;">
+    
+    <!-- Title -->
+    <Label text="Generate Certificate" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #00796b;" />
+    
+    <!-- Donor Name Field -->
+    <VBox spacing="5" alignment="CENTER_LEFT">
+        <Label text="Donor Name:" style="-fx-font-size: 14px; -fx-text-fill: #37474f;" />
+        <TextField fx:id="txtName" promptText="Enter donor name" style="-fx-pref-width: 300px; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #00796b;" />
+    </VBox>
+    
+    <!-- Greeting Message Area -->
+    <VBox spacing="5" alignment="CENTER_LEFT">
+        <Label text="Greeting Message:" style="-fx-font-size: 14px; -fx-text-fill: #37474f;" />
+        <TextArea fx:id="txtGreeting" promptText="Enter custom message" wrapText="true" style="-fx-pref-width: 300px; -fx-pref-height: 100px; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #00796b;" />
+    </VBox>
+    
+    <!-- Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Preview Certificate" onAction="#previewCertificate" style="-fx-background-color: linear-gradient(to right, #4caf50, #66bb6a); -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20; -fx-border-radius: 20; -fx-background-radius: 20;" />
+        <Button text="Send Certificate" onAction="#sendCertificate" style="-fx-background-color: linear-gradient(to right, #2196f3, #42a5f5); -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20; -fx-border-radius: 20; -fx-background-radius: 20;" />
+    </HBox>
+</VBox>

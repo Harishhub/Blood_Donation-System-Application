@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui_Controller.AdminDashboardController"
+            prefWidth="1300" prefHeight="750"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- ================== HEADER ================== -->
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color:#d32f2f; -fx-padding:15;">
+            <Label text="Admin Dashboard"
+                   style="-fx-font-size:26px; -fx-text-fill:white; -fx-font-weight:bold;" />
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="adminNameLabel"
+                   text="Admin: Harish"
+                   style="-fx-font-size:14px; -fx-text-fill:white;" />
+
+            <Button fx:id="logoutBtn"
+                    text="Logout"
+                    onAction="#handleLogout"
+                    style="-fx-background-color:white; -fx-text-fill:#d32f2f; -fx-font-weight:bold;" />
+        </HBox>
+    </top>
+
+    <!-- ================== LEFT MENU ================== -->
+    <left>
+        <VBox spacing="12"
+              style="-fx-background-color:white; -fx-padding:20; -fx-border-width:0 2 0 0; -fx-border-color:#d32f2f;">
+
+            <Label text="Menu"
+                   style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#d32f2f;" />
+
+            <Button text="Dashboard Overview" onAction="#showOverview"/>
+            <Button text="View Donors" onAction="#viewDonors"/>
+            <Button text="View Requests" onAction="#viewRequests"/>
+            <Button text="View Requesters" onAction="#viewRequesters"/>
+            <Button text="View Reports" onAction="#viewReports"/>
+
+            <!-- NEW BUTTONS -->
+            <Button fx:id="btnUpdate"
+                    text="Update"
+                    onAction="#updateSelected"
+                    style="-fx-background-color:#1976d2; -fx-text-fill:white; -fx-font-weight:bold;"
+                    prefWidth="160"/>
+
+            <Button fx:id="btnDelete"
+                    text="Delete"
+                    onAction="#deleteSelected"
+                    style="-fx-background-color:#c62828; -fx-text-fill:white; -fx-font-weight:bold;"
+                    prefWidth="160"/>
+
+            <Button fx:id="btnGenerateCertificate"
+                    text="Generate Certificate"
+                    onAction="#openCertificateWindow"
+                    disable="true"
+                    style="-fx-background-color:#d32f2f; -fx-text-fill:white; -fx-font-weight:bold;"
+                    prefWidth="160"/>
+
+        </VBox>
+    </left>
+
+    <!-- ================== CENTER CONTENT ================== -->
+    <center>
+        <VBox spacing="25" style="-fx-padding:20;">
+
+            <TabPane fx:id="mainTabPane" prefHeight="550">
+
+                <!-- ===== DONORS TAB ===== -->
+                <Tab text="Donors" closable="false">
+                    <VBox spacing="10" style="-fx-padding:10;">
+                        <TableView fx:id="donorTable">
+                            <columns>
+                                <TableColumn fx:id="colDonorId" text="ID" prefWidth="60"/>
+                                <TableColumn fx:id="colDonorName" text="Name" prefWidth="150"/>
+                                <TableColumn fx:id="colDonorAge" text="Age" prefWidth="60"/>
+                                <TableColumn fx:id="colDonorGender" text="Gender" prefWidth="80"/>
+                                <TableColumn fx:id="colDonorPhone" text="Phone" prefWidth="120"/>
+                                <TableColumn fx:id="colDonorEmail" text="Email" prefWidth="180"/>
+                                <TableColumn fx:id="colDonorAddress" text="Address" prefWidth="200"/>
+                                <TableColumn fx:id="colDonorBlood" text="Blood Group" prefWidth="100"/>
+                                <TableColumn fx:id="colDonorLastDate" text="Last Donation" prefWidth="120"/>
+                                <TableColumn fx:id="colDonorMedical" text="Medical Notes" prefWidth="180"/>
+                                <TableColumn fx:id="colDonorEligibility" text="Eligibility" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- ===== REQUESTS TAB ===== -->
+                <Tab text="Requests" closable="false">
+                    <VBox spacing="10" style="-fx-padding:10;">
+                        <TableView fx:id="requestTable">
+                            <columns>
+                                <TableColumn fx:id="colReqId" text="ID" prefWidth="60"/>
+                                <TableColumn fx:id="colReqPatient" text="Patient" prefWidth="150"/>
+                                <TableColumn fx:id="colReqAge" text="Age" prefWidth="60"/>
+                                <TableColumn fx:id="colReqBlood" text="Blood Group" prefWidth="100"/>
+                                <TableColumn fx:id="colReqHospital" text="Hospital" prefWidth="150"/>
+                                <TableColumn fx:id="colReqLocation" text="Location" prefWidth="150"/>
+                                <TableColumn fx:id="colReqStatus" text="Status" prefWidth="100"/>
+                                <TableColumn fx:id="colReqCreated" text="Requested On" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- ===== REQUESTERS TAB ===== -->
+                <Tab text="Requesters" closable="false">
+                    <VBox spacing="10" style="-fx-padding:10;">
+                        <TableView fx:id="requesterTable">
+                            <columns>
+                                <TableColumn fx:id="colRequesterId" text="ID" prefWidth="60"/>
+                                <TableColumn fx:id="colRequesterName" text="Name" prefWidth="170"/>
+                                <TableColumn fx:id="colRequesterEmail" text="Email" prefWidth="220"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+            </TabPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>

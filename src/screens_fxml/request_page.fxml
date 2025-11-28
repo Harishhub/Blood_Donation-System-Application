@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui_Controller.RequestPageController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color:linear-gradient(to bottom, #FFEBEE, #FFCDD2);">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="20"
+              style="-fx-background-color:#C62828; -fx-padding:15;
+                     -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.2),10,0,0,2);">
+            <Label text="Blood Emergency Request"
+                   style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;" />
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back" onAction="#goBack"
+                    style="-fx-background-color:white; -fx-text-fill:#C62828;
+                           -fx-font-weight:bold; -fx-background-radius:15;"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20">
+            <padding>
+                <Insets top="25" bottom="25" left="25" right="25"/>
+            </padding>
+
+            <Label text="Create Blood Request"
+                   style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#B71C1C;" />
+
+            <GridPane hgap="20" vgap="20">
+
+                <children>
+
+                    <Label text="Patient Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="patientNameField" promptText="Enter name"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Age:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="ageField" promptText="Enter age"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Blood Group:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="bloodGroupCombo"
+                              GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Hospital:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="hospitalField" promptText="Enter hospital"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Location:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="locationField" promptText="Enter location"
+                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                </children>
+
+            </GridPane>
+
+            <Button text="Generate QR Code"
+                    onAction="#generateQR"
+                    style="-fx-background-color:#D32F2F; -fx-text-fill:white;
+                           -fx-font-size:16px; -fx-background-radius:15; -fx-padding:10 20;"/>
+
+            <ImageView fx:id="qrImage"
+                       fitWidth="180"
+                       preserveRatio="true"
+                       style="-fx-effect:dropshadow(gaussian, rgba(0,0,0,0.3),15,0,0,4);" />
+
+            <Button text="Send Request Email"
+                    onAction="#sendEmail"
+                    style="-fx-background-color:#424242; -fx-text-fill:white;
+                           -fx-background-radius:15; -fx-padding:10 20;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

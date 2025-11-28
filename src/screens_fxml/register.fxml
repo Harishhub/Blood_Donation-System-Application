@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui_Controller.RegisterController"
+            prefWidth="750" prefHeight="500"
+            style="-fx-background-color: #ffffff;">
+
+    <!-- Left red panel -->
+    <AnchorPane prefWidth="280" prefHeight="500" style="-fx-background-color: #d32f2f;">
+        <children>
+            <Label text="BLOOD DONATION"
+                   layoutX="40" layoutY="180"
+                   textFill="white">
+                <font>
+                    <Font size="26" />
+                </font>
+            </Label>
+
+            <Label text="Emergency Request System"
+                   layoutX="40" layoutY="230"
+                   textFill="white">
+                <font>
+                    <Font size="14" />
+                </font>
+            </Label>
+
+            <!-- Image logo placeholder -->
+            <ImageView fx:id="logoImage"
+                       fitWidth="180" fitHeight="180"
+                       layoutX="50" layoutY="20" />
+        </children>
+    </AnchorPane>
+
+    <!-- Right registration form -->
+    <VBox spacing="15" layoutX="350" layoutY="70">
+        <children>
+            <Label text="Create New Account"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #d32f2f;" />
+
+            <TextField fx:id="txtFullName" promptText="Full Name" prefWidth="250" />
+            <TextField fx:id="txtEmail" promptText="Email" prefWidth="250" />
+            <PasswordField fx:id="txtPassword" promptText="Password" prefWidth="250" />
+            <PasswordField fx:id="txtConfirmPassword" promptText="Confirm Password" prefWidth="250" />
+
+            <!-- ComboBox (items added from controller, not in FXML) -->
+            <ComboBox fx:id="roleComboBox" prefWidth="250" promptText="Select Role" />
+
+            <Button fx:id="btnRegister" text="Register"
+                    onAction="#handleRegister"
+                    style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-background-radius: 20; -fx-font-weight: bold;" />
+
+            <Hyperlink fx:id="linkLogin" text="Already have an account? Login"
+                       onAction="#goToLogin"
+                       style="-fx-text-fill: #d32f2f; -fx-font-weight: bold;" />
+        </children>
+    </VBox>
+
+    <!-- Footer -->
+    <Label text="© 2025 BloodCare System"
+           layoutX="520" layoutY="470"
+           style="-fx-text-fill: #999999; -fx-font-size: 10px;" />
+</AnchorPane>

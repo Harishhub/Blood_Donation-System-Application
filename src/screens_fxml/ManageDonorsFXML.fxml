@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui_Controller.ManageDonorsFXMLController" spacing="15" style="-fx-padding: 20; -fx-background-color: white;">
+    <!-- Title -->
+    <Label text="Manage Donors" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #d32f2f;" />
+
+    <!-- Search Bar -->
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Search donor..." prefWidth="250"/>
+        <ComboBox fx:id="eligibilityFilter" promptText="Filter by Eligibility" prefWidth="150"/>
+        <Button text="Search" onAction="#searchDonors" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="Add Donor" onAction="#openAddDonorForm" style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-background-radius: 5;"/>
+    </HBox>
+
+    <!-- Donors Table -->
+    <TableView fx:id="donorsTable" prefHeight="380">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="120"/>
+            <TableColumn fx:id="colAge" text="Age" prefWidth="60"/>
+            <TableColumn fx:id="colGender" text="Gender" prefWidth="80"/>
+            <TableColumn fx:id="colPhone" text="Phone" prefWidth="120"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+            <TableColumn fx:id="colAddress" text="Address" prefWidth="150"/>
+            <TableColumn fx:id="colBloodGroup" text="Blood Group" prefWidth="100"/>
+            <TableColumn fx:id="colLastDonationDate" text="Last Donation Date" prefWidth="140"/>
+            <TableColumn fx:id="colMedicalConditions" text="Medical Conditions" prefWidth="150"/>
+            <TableColumn fx:id="colEligibilityStatus" text="Eligibility Status" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <!-- Bottom Buttons -->
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Edit Donor" onAction="#editDonor" style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        <Button text="Delete Donor" onAction="#deleteDonor" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-background-radius: 5;"/>
+    </HBox>
+</VBox>
